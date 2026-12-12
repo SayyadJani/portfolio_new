@@ -1,26 +1,290 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: "Satoshi";
+  src: url("https://framerusercontent.com/third-party-assets/fontshare/wf/LAFFD4SDUCDVQEXFPDC7C53EQ4ZELWQI/PXCT3G6LO6ICM5I3NTYENYPWJAECAWDD/GHM6WVH6MILNYOOCXHXB5GTSGNTMGXZR.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* Default Dark Mode Tokens */
+:root,
+html.dark {
+  --bg-page: #151312;
+  --text-primary: #ffffff;
+  --text-muted: #998f8f;
+  --text-label: #888888;
+  --text-bio: #6a6b6e;
+  --heading-faded: rgba(182, 180, 189, 0.2);
+  --accent-orange: #f46c38;
+  --accent-lime: #c5ff41;
+
+  --nav-bg: rgba(255, 255, 255, 0.06);
+  --nav-border: rgba(255, 255, 255, 0.14);
+  --nav-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+  --tooltip-bg: rgba(255, 255, 255, 0.15);
+  --tooltip-border: rgba(255, 255, 255, 0.22);
+
+  --profile-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%);
+  --profile-border: rgba(255, 255, 255, 0.45);
+  --profile-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  --profile-name: #111111;
+
+  --card-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  --card-hover-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 100%);
+  --card-hover-border: rgba(255, 255, 255, 0.22);
+  --card-hover-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+
+  --input-bg: rgba(182, 180, 189, 0.14);
+  --input-focus-bg: rgba(182, 180, 189, 0.2);
+  --input-border: rgba(255, 255, 255, 0.12);
+  --input-placeholder: #999999;
+}
+
+/* Light Mode Tokens (uses Sawad's warm cream #faf7f3 & dark ink #151312) */
+html.light {
+  --bg-page: #faf7f3;
+  --text-primary: #151312;
+  --text-muted: #6a6b6e;
+  --text-label: #6a6b6e;
+  --text-bio: #6a6b6e;
+  --heading-faded: rgba(21, 19, 18, 0.16);
+  --accent-orange: #f46c38;
+  --accent-lime: #c5ff41;
+
+  --nav-bg: rgba(255, 255, 255, 0.65);
+  --nav-border: rgba(21, 19, 18, 0.1);
+  --nav-shadow: 0 8px 32px 0 rgba(21, 19, 18, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+  --tooltip-bg: rgba(255, 255, 255, 0.85);
+  --tooltip-border: rgba(21, 19, 18, 0.12);
+
+  --profile-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.65) 100%);
+  --profile-border: rgba(255, 255, 255, 0.9);
+  --profile-shadow: 0 20px 50px rgba(21, 19, 18, 0.08), inset 0 1px 1px rgba(255, 255, 255, 1);
+  --profile-name: #151312;
+
+  --card-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.42) 100%);
+  --card-border: rgba(21, 19, 18, 0.08);
+  --card-shadow: 0 8px 32px 0 rgba(21, 19, 18, 0.05), inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+  --card-hover-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.62) 100%);
+  --card-hover-border: rgba(244, 108, 56, 0.3);
+  --card-hover-shadow: 0 12px 36px 0 rgba(21, 19, 18, 0.09), inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+
+  --input-bg: rgba(255, 255, 255, 0.65);
+  --input-focus-bg: rgba(255, 255, 255, 0.9);
+  --input-border: rgba(21, 19, 18, 0.12);
+  --input-placeholder: #888888;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-poppins: var(--font-poppins), "Poppins", sans-serif;
+  --font-inter: var(--font-inter), "Inter", sans-serif;
+  --font-satoshi: "Satoshi", var(--font-inter), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-poppins), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Theme-Aware Semantic Color Helpers */
+.theme-bg {
+  background-color: var(--bg-page);
+}
+
+.theme-text {
+  color: var(--text-primary);
+}
+
+.theme-muted {
+  color: var(--text-muted);
+}
+
+.theme-label {
+  color: var(--text-label);
+}
+
+.theme-faded {
+  color: var(--heading-faded);
+}
+
+/* Glassmorphism Utility Classes */
+.glass-nav {
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--nav-border);
+  box-shadow: var(--nav-shadow);
+}
+
+.glass-tooltip {
+  background: var(--tooltip-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--tooltip-border);
+}
+
+.glass-profile {
+  background: var(--profile-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--profile-border);
+  box-shadow: var(--profile-shadow);
+}
+
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.glass-card:hover {
+  background: var(--card-hover-bg);
+  border-color: var(--card-hover-border);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.glass-orange {
+  background: linear-gradient(
+    135deg,
+    rgba(244, 108, 56, 0.88) 0%,
+    rgba(244, 108, 56, 0.68) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    0 12px 36px 0 rgba(244, 108, 56, 0.25),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+}
+
+.glass-lime {
+  background: linear-gradient(
+    135deg,
+    rgba(197, 255, 65, 0.9) 0%,
+    rgba(197, 255, 65, 0.7) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 12px 36px 0 rgba(197, 255, 65, 0.22),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.65);
+}
+
+.glass-input {
+  background: var(--input-bg);
+  color: var(--text-primary);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--input-border);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.glass-input::placeholder {
+  color: var(--input-placeholder);
+}
+
+.glass-input:focus {
+  border-color: #f46c38;
+  background: var(--input-focus-bg);
+  box-shadow:
+    0 0 0 1px rgba(244, 108, 56, 0.4),
+    0 4px 20px rgba(244, 108, 56, 0.15);
+}
+
+@keyframes fadeSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Hide Next.js dev indicator button entirely */
+nextjs-portal,
+[data-nextjs-toast],
+[data-nextjs-dev-tools-button],
+#__next-build-watcher {
+  display: none !important;
+}
+
+.animate-appear {
+  animation: fadeSlideDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-appear-delay-1 {
+  opacity: 0;
+  animation: fadeSlideDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.animate-appear-delay-2 {
+  opacity: 0;
+  animation: fadeSlideDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+/* Falling Leaves Animations */
+@keyframes leafFall {
+  0% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+@keyframes leafSway {
+  0% {
+    transform: translateX(0px) rotate(0deg) rotateX(0deg);
+  }
+  25% {
+    transform: translateX(28px) rotate(45deg) rotateX(25deg);
+  }
+  50% {
+    transform: translateX(-18px) rotate(110deg) rotateY(35deg);
+  }
+  75% {
+    transform: translateX(24px) rotate(170deg) rotateX(-25deg);
+  }
+  100% {
+    transform: translateX(0px) rotate(220deg) rotateX(0deg);
+  }
+}
+
+.falling-leaf-drop {
+  animation-name: leafFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.falling-leaf-sway {
+  animation-name: leafSway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  will-change: transform;
 }

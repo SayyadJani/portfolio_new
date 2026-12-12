@@ -2,7 +2,6 @@ import React from "react";
 import Navbar from "./Navbar";
 import ProfileCard from "./ProfileCard";
 import Footer from "./Footer";
-import CursorBackground from "./CursorBackground";
 
 export default function PortfolioShell({
   children,
@@ -20,9 +19,6 @@ export default function PortfolioShell({
         <div className="absolute top-[28%] right-[10%] w-[380px] h-[380px] rounded-full bg-[#c5ff41]/[0.12] blur-[140px]" />
         <div className="absolute bottom-[10%] left-[25%] w-[460px] h-[460px] rounded-full bg-[#f46c38]/[0.09] blur-[150px]" />
       </div>
-
-      {/* Interactive Background Cursor Animation */}
-      <CursorBackground />
 
       <Navbar />
 
